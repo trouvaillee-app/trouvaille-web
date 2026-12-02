@@ -1,0 +1,28 @@
+# Trouvaille Supabase Layer-2 Keep-Alive Worker (Cloudflare Workers Free Tier)
+#
+# Runs every 8 hours (3 real DB reads/day) against public.app_config and GoTrue /auth/v1/settings
+# using ONLY the public anon/publishable key (NEVER set service_role here).
+# On any non-200 response or network error/timeout, sends an alert email via Resend.
+#
+# One-time secret setup (run from d:\Project\Trouvaille\Trouvaille-web):
+#   npx wrangler secret put SUPABASE_ANON_KEY --config wrangler.keepalive.toml
+#   npx wrangler secret put RESEND_API_KEY --config wrangler.keepalive.toml
+#   npx wrangler secret put ALERT_EMAIL_TO --config wrangler.keepalive.toml
+#   npx wrangler secret put ALERT_EMAIL_FROM --config wrangler.keepalive.toml
+#
+# Local scheduled test:
+#   npx wrangler dev --config wrangler.keepalive.toml --test-scheduled
+#   curl "http://localhost:8787/__scheduled?cron=0+*/8+*+*+*"
+#
+# Deploy:
+#   npx wrangler deploy --config wrangler.keepalive.toml
+
+name = "trouvaille-supabase-keepalive"
+main = "workers/keepalive-worker.ts"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["0 */8 * * *"]
+
+[vars]
+SUPABASE_URL = "https://ovghmpskrqeglioqiwzi.supabase.co"
