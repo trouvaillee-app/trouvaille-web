@@ -54,7 +54,7 @@ test("rejects empty, malformed, wrong version, missing stock, and oversized inpu
   assert.equal(decodeWebRecipeCode("TRV1:%%%invalid%%%"), null);
   assert.equal(decodeWebRecipeCode(makeTrv1({ v: 2, n: "Bad", r: { stock: "gold-400" } })), null);
   assert.equal(decodeWebRecipeCode(makeTrv1({ v: 1, n: "NoStock", r: {} })), null);
-  assert.equal(decodeWebRecipeCode(`TRV1:${"a".repeat(4100)}`), null);
+  assert.equal(decodeWebRecipeCode(`TRV1:${"a".repeat(8200)}`), null);
 });
 
 test("handles XSS payload safely as plain text trimmed to 40 chars and avoids innerHTML", () => {

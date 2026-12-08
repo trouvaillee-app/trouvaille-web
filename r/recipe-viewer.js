@@ -1,5 +1,5 @@
 const PREFIX = "TRV1:";
-const MAX_INPUT_LENGTH = 4096;
+const MAX_INPUT_LENGTH = 8192;
 
 export const STOCK_LABELS = Object.freeze({
   "portra-atelier": "Aurelia 400",
