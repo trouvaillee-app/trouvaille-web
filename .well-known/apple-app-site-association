@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["VU4PP3SY5B.com.syntheticae.trouvaille"],
+        "components": [
+          { "/": "/r", "comment": "Trouvaille shared film recipe viewer" },
+          { "/": "/r/*", "comment": "Trouvaille shared film recipe routes" }
+        ]
+      }
+    ]
+  }
+}

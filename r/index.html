@@ -3,30 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="apple-itunes-app" content="app-id=6837070541" />
     <title>Film Recipe | Trouvaille</title>
-    <meta name="description" content="Trouvaille film recipes can be copied between photos in the app." />
+    <meta name="description" content="Load this 35mm film recipe directly in Trouvaille for iPhone." />
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
     <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .recipe-stock-pill {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: rgba(245, 245, 242, 0.9);
+      }
+      .recipe-metrics {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+        gap: 8px;
+        margin: 6px 0 4px;
+      }
+      .recipe-metric {
+        padding: 10px 8px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: grid;
+        gap: 3px;
+      }
+      .recipe-metric__label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: rgba(235, 240, 247, 0.56);
+      }
+      .recipe-metric__val {
+        font-size: 15px;
+        font-weight: 500;
+        color: #f6f5f1;
+      }
+      .recipe-card [hidden] { display: none; }
+    </style>
   </head>
   <body class="recipe-page-body">
     <main class="recipe-landing">
       <div class="recipe-card liquid-glass">
         <div class="eyebrow">
           <span class="dot"></span>
-          <span>TROUVAILLE</span>
+          <span>TROUVAILLE · FILM RECIPE</span>
         </div>
-        <h1 class="recipe-landing__title">Film Recipe</h1>
-        <p class="recipe-landing__sub">
-          This recipe link has been retired. In Trouvaille, you can copy a film look from one photo to another in Film settings.
+        <h1 class="recipe-landing__title" id="recipeTitle">Film Recipe</h1>
+        <span class="recipe-stock-pill" id="recipeStock" hidden></span>
+        <div class="recipe-metrics" id="recipeMetrics" hidden></div>
+        <p class="recipe-landing__sub" id="recipeSub">
+          Open a Trouvaille recipe card link or scan its QR code to load the film look directly in the app.
         </p>
         <div class="recipe-landing__actions">
-          <a href="https://apps.apple.com/id/app/trouvaille-camera-editor/id6837070541" target="_blank" rel="noopener noreferrer" class="pill-btn chromatic-metal">Download on App Store ↗</a>
-          <a href="/" class="pill-btn pill-btn--ghost">Explore Trouvaille</a>
+          <a id="openAppBtn" href="trouvaille://camera" class="pill-btn chromatic-metal" hidden>Open in Trouvaille ↗</a>
+          <button id="copyCodeBtn" type="button" class="pill-btn pill-btn--ghost" hidden>Copy Recipe Code</button>
+          <a href="https://apps.apple.com/app/id6837070541" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--ghost">Download on App Store ↗</a>
         </div>
         <p class="recipe-landing__foot">
-          Part of Syntheticae Group · <a href="mailto:trouvaillee.app@gmail.com">trouvaillee.app@gmail.com</a>
+          100% On-Device · <a href="/">Explore Trouvaille</a> · <a href="mailto:trouvaillee.app@gmail.com">Support</a>
         </p>
       </div>
     </main>
+    <script type="module" src="/r/recipe-viewer.js"></script>
   </body>
 </html>

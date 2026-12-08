@@ -1,4 +1,4 @@
-# Keep legacy recipe URLs on the retirement notice.
+# Route shared film recipe URLs to the serverless TRV1 viewer.
 /r/index.html /r/ 308
 /r/:slug /r/ 200
 /r/:slug/ /r/ 200
